@@ -1,0 +1,51 @@
+.dify-sync-button {
+  background-color: #3478f6;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 12px;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.dify-sync-button:hover:not(:disabled) {
+  background-color: #225fd1;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(34, 95, 209, 0.18);
+}
+
+.dify-sync-button:disabled {
+  background-color: #a9b3c1;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  opacity: 0.8;
+}
+
+.dify-sync-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: #4f5b67;
+  min-height: 24px;
+}
+
+.dify-sync-status[data-status-level="idle"] {
+  color: #4f5b67;
+}
+
+.dify-sync-status[data-status-level="success"] {
+  color: #0f9d58;
+}
+
+.dify-sync-status[data-status-level="error"] {
+  color: #d93025;
+}
+
+.dify-sync-status[data-status-level="info"] {
+  color: #1a73e8;
+}

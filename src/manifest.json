@@ -1,0 +1,38 @@
+{
+  "manifest_version": 1,
+  "version": 1,
+  "type": "APP",
+  "desktop": {
+    "js": [
+      "js/desktop.js"
+    ],
+    "css": [
+      "css/51-modern-default.css",
+      "css/desktop.css"
+    ]
+  },
+  "icon": "image/icon.png",
+  "config": {
+    "html": "html/config.html",
+    "js": [
+      "js/config.js"
+    ],
+    "css": [
+      "css/51-modern-default.css",
+      "css/config.css"
+    ],
+    "required_params": []
+  },
+  "homepage_url": {
+    "ja": "https://ultrathink.notion.site/kintone-Dify-2903ffe252ce808ba413dbb0505becf8",
+    "en": "https://ultrathink.notion.site/kintone-Dify-2903ffe252ce808ba413dbb0505becf8"
+  },
+  "name": {
+    "ja": "Difyナレッジベース更新",
+    "en": "dify-kb-plugin"
+  },
+  "description": {
+    "ja": "kintoneレコードの情報をDifyナレッジベースへ登録します",
+    "en": "Sync kintone records to a Dify knowledge base."
+  }
+}

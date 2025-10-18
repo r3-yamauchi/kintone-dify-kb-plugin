@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>プラグイン設定</title>
+</head>
+<body>
+  <div class="dify-config">
+    <section class="dify-config__section">
+      <h2 class="dify-config__heading">Dify 接続設定</h2>
+      <p class="dify-config__description">
+        DifyのAPIエンドポイントと認証情報を入力してください。APIキーはプラグイン内部で安全に管理され、設定画面には再表示されません。
+      </p>
+      <div class="dify-config__form-item">
+        <label class="dify-config__label" for="api-base-url">APIベースURL</label>
+        <input class="dify-config__input" id="api-base-url" type="url" placeholder="例: https://api.dify.ai" required>
+      </div>
+      <div class="dify-config__form-item">
+        <label class="dify-config__label" for="dataset-id">Dataset ID</label>
+        <input class="dify-config__input" id="dataset-id" type="text" placeholder="DifyのナレッジベースID (UUID)" required>
+      </div>
+      <div class="dify-config__form-item">
+        <label class="dify-config__label" for="api-key">APIキー</label>
+        <input class="dify-config__input" id="api-key" type="password" autocomplete="off" placeholder="Bearerトークンを入力" required>
+        <p class="dify-config__note" id="api-key-note" style="display:none;">APIキーは保存済みです。変更する場合のみ入力してください。</p>
+      </div>
+    </section>
+
+    <section class="dify-config__section">
+      <h2 class="dify-config__heading">連携設定</h2>
+      <p class="dify-config__description">
+        kintoneレコード内のどのフィールドをDifyドキュメントのタイトル・本文として送信するかを指定します。
+      </p>
+      <div class="dify-config__form-item">
+        <label class="dify-config__label" for="title-field">タイトルに使用するフィールド</label>
+        <select class="dify-config__select" id="title-field" required></select>
+      </div>
+      <div class="dify-config__form-item">
+        <label class="dify-config__label" for="body-fields">本文に使用するフィールド（複数選択可）</label>
+        <select class="dify-config__select dify-config__select--multiple" id="body-fields" multiple size="6" required></select>
+        <p class="dify-config__note">WindowsはCtrl、macOSはCommandを押しながらクリックすると複数選択できます。</p>
+      </div>
+      <div class="dify-config__form-item">
+        <label class="dify-config__label" for="document-id-field">ドキュメントID保存フィールド (任意)</label>
+        <select class="dify-config__select" id="document-id-field"></select>
+        <p class="dify-config__note">既存ドキュメントの更新に利用します。選択すると連携後にDifyのドキュメントID(UUID形式)が保存されます。文字列(一行)フィールドのみ選択できます。</p>
+      </div>
+      <div class="dify-config__form-item">
+        <label class="dify-config__label" for="indexing-technique">インデキシング方式</label>
+        <select class="dify-config__select" id="indexing-technique">
+          <option value="high_quality">high_quality (精度優先)</option>
+          <option value="economy">economy (速度優先)</option>
+        </select>
+      </div>
+      <div class="dify-config__form-item">
+        <label class="dify-config__label" for="doc-language">ドキュメント言語コード (任意)</label>
+        <input class="dify-config__input" id="doc-language" type="text" placeholder="例: ja, en">
+      </div>
+      <div class="dify-config__form-item dify-config__form-item--toggle">
+        <label class="dify-config__label" for="log-requests">Dify APIリクエストのデバッグログ</label>
+        <label class="dify-toggle">
+          <input class="dify-toggle__input" id="log-requests" type="checkbox" checked>
+          <span class="dify-toggle__slider" aria-hidden="true"></span>
+          <span class="dify-toggle__label">コンソールにリクエスト内容を出力する</span>
+        </label>
+        <p class="dify-config__note">障害調査などで使用します。有効の場合、送信先URL・HTTPメソッド・リクエストボディをconsole.log出力します。</p>
+      </div>
+    </section>
+
+    <div class="dify-config__actions">
+      <button type="button" id="plugin-submit" class="btn btn-primary">保存</button>
+      <button type="button" id="plugin-cancel" class="btn btn-default">キャンセル</button>
+    </div>
+  </div>
+</body>
+</html>
