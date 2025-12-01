@@ -21,7 +21,10 @@
       </div>
       <div class="dify-config__form-item">
         <label class="dify-config__label" for="api-key">APIキー</label>
-        <input class="dify-config__input" id="api-key" type="password" autocomplete="off" placeholder="Bearerトークンを入力" required>
+        <div class="dify-config__input-with-action">
+          <input class="dify-config__input" id="api-key" type="password" autocomplete="off" required>
+          <button type="button" class="btn btn-default dify-config__inline-button" id="api-key-reset">消去(リセット)</button>
+        </div>
         <p class="dify-config__note" id="api-key-note" style="display:none;">APIキーは保存済みです。変更する場合のみ入力してください。</p>
       </div>
     </section>

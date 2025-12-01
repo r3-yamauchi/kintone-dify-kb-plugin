@@ -72,6 +72,17 @@ body {
   box-shadow: 0 0 0 2px rgba(52, 120, 246, 0.15);
 }
 
+.dify-config__input-with-action {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dify-config__inline-button {
+  white-space: nowrap;
+  height: 36px;
+}
+
 .dify-config__note {
   margin: 6px 0 0;
   font-size: 12px;

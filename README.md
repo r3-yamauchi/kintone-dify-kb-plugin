@@ -5,6 +5,8 @@
 このkintoneプラグインは kintoneアプリのレコードを Dify のナレッジベースへ連携するためのものです。
 Dify の Dataset API (`create-by-text` / `update-by-text`) を利用してドキュメントを追加・更新します。
 
+> ⚠️ クラウド(SaaS)版の Dify には サブスクリプション（プラン）ごとに API 実行に Rate Limit が設定されているので注意してください。
+
 ## 主な機能
 
 - 設定で指定したタイトル／本文フィールドを取得し、Dify にドキュメントとして送信
@@ -15,7 +17,7 @@ Dify の Dataset API (`create-by-text` / `update-by-text`) を利用してドキ
 
 ## 動作前提
 
-- kintone 環境（プラグインのインストール、および JavaScript カスタマイズ API が利用可能な権限）
+- kintone 環境（プラグインのインストール、およびアプリ管理に必要なシステム管理権限）
 - Dify ナレッジベース
 - 対象 kintone アプリで、以下の条件を満たすフィールドが存在すること
   - タイトルに使用するフィールド
@@ -34,7 +36,7 @@ Dify の Dataset API (`create-by-text` / `update-by-text`) を利用してドキ
 
 ## プラグイン設定項目
 
-- **API ベースURL**：既定は `https://api.dify.ai`。オンプレミス環境などを利用する場合は変更します。
+- **API ベースURL**：既定は `https://api.dify.ai`。セルフホストなど非SaaS環境を使用する場合は変更する必要があります。
 - **Dataset ID**：対象 Dataset の UUID
 - **APIキー**：ナレッジベース更新用の API キー。入力後は `kintone.plugin.app.setProxyConfig` に保存され、再表示されません。
 - **タイトルに使用するフィールド**：Dify ドキュメントのタイトルとなるフィールド
@@ -46,7 +48,7 @@ Dify の Dataset API (`create-by-text` / `update-by-text`) を利用してドキ
 
 ## Dify 側の準備
 
-Dify の Built-in Metadata を利用します。特別なメタデータ追加は不要ですが、以下の項目が Dataset で有効であることを確認してください。
+空のナレッジベースを作成してください。 Dify の Built-in Metadata を利用するため、特別なメタデータ追加は不要です。
 
 - `document_name` (string)
 - `uploader` (string)
